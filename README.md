@@ -1,0 +1,18 @@
+# Inflection Points
+
+Two interactive timelines of the moments that changed how people make media.
+
+- **Media timeline** (`media-timeline.html`): language and visual roots branching into writing, audio, graphic design, web, photo, video, XR and AI.
+- **AI timeline** (`ai-timeline.html`): AI models as the root, branching into research, writing, voice, images, design, video, code and XR.
+
+Live site: https://kevinripka-uiowa.github.io/media-timeline/
+
+## How it's built
+
+- `media-timeline.html` is hand-edited. Events live in the `const D=[...]` array.
+- `ai-timeline.html` is generated. `python3 ai-build/build.py <media-artifact-url>` copies the media page's design, takes its AI rows, and adds the rows in `ai-build/out_*.json` and `extra.json`. `fixes.json`, `manual_lanes.json` and `drop.json` adjust them. Edit those files rather than the generated page.
+- `docs/` is the GitHub Pages site. `python3 make_site.py` rebuilds `docs/media.html` and `docs/ai.html` from the two root pages, giving them a full HTML document and site-relative cross-links. `docs/index.html` is the hand-written chooser page.
+
+After changing either timeline, run `python3 make_site.py` and commit `docs/`.
+
+Row format: `[lane, year, date label, title, note, professionals, public, flags (k = key, c = contested), sources, kind (tool/practice/fix)]`.

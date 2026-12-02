@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inflection Points</title>
+<meta name="description" content="Two interactive timelines: how people have made and shared media, and how AI learned to make it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F3EF; --surface:#FFFFFF; --fg:#1A1C21; --muted:#5C606E; --line:#D3D4CD;
+  --media:#A3361B; --ai:#16181D;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121317; --surface:#1B1D22; --fg:#ECECEE; --muted:#A3A6B1; --line:#30333B; --media:#FF7D57; --ai:#F1F1F3; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);min-height:100vh;display:flex;align-items:center}
+main{width:100%;max-width:920px;margin:0 auto;padding:48px 16px}
+h1{font:800 clamp(2.2rem,6vw,3.6rem)/1.02 var(--display);letter-spacing:-.02em;margin:0 0 12px}
+.lede{color:var(--muted);max-width:56ch;margin:0 0 36px;font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 24px 22px;
+  color:inherit;text-decoration:none;border-top:5px solid var(--c);transition:transform .15s,box-shadow .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+a.card:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.card h2{font:700 1.5rem/1.15 var(--display);margin:0 0 8px}
+.card p{margin:0 0 16px;color:var(--muted)}
+.go{font-weight:600}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Inflection Points</h1>
+  <p class="lede">Interactive timelines of the moments that changed how people make media, and when inventors, professionals and the general public took each one up.</p>
+  <div class="cards">
+    <a class="card" href="media.html" style="--c:var(--media)">
+      <h2>Media</h2>
+      <p>From the first spoken words and cave paintings to the web, video and extended reality, with AI running across every lane.</p>
+      <span class="go">Open the media timeline →</span>
+    </a>
+    <a class="card" href="ai.html" style="--c:var(--ai)">
+      <h2>AI</h2>
+      <p>From Lovelace's 1843 notes to today's models and agents, branching into research, writing, voice, images, design, video, code and XR.</p>
+      <span class="go">Open the AI timeline →</span>
+    </a>
+  </div>
+  <footer>Click any point on a timeline for dates, adoption milestones and sources.</footer>
+</main>
+</body>
+</html>
