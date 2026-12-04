@@ -364,7 +364,7 @@
   2021.6,
   "10 Aug 2021",
   "Codex: code from plain English",
-  "OpenAI's Codex, a GPT-3 model trained on public code, turned short English instructions into working programs. It powered GitHub Copilot and showed code was a natural fit for language models.",
+  "Six weeks after Codex debuted inside GitHub Copilot, OpenAI opened the model to other developers through its API. Codex, a GPT-3 model trained on public code, turned short English instructions into working programs and showed code was a natural fit for language models.",
   "",
   "",
   "",
