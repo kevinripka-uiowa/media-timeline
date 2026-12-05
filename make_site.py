@@ -20,7 +20,7 @@ PAGES = [
     ("media-timeline.html", "media.html",
      "How people have made and shared meaning, from the first spoken words to machine-made media."),
     ("ai-timeline.html", "ai.html",
-     "How machines learned to make media, from Lovelace's 1843 notes to today's models."),
+     "Inflection points for media creation as machines learned to make media, from Lovelace's 1843 notes to today's models."),
 ]
 
 HOME_LINK = ('<a class="home-link" href="./" '

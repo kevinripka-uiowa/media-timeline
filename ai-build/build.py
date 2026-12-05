@@ -118,9 +118,9 @@ rep(light_old, light_new); rep(dark_old, dark_new, 2)
 rep("--video);margin:0 4px}", "--video);margin:0 4px}")
 
 # ---- text ----
-rep("<title>Media Inflection Points</title>", "<title>AI Inflection Points</title>")
-rep('<span class="brand">Media Inflection Points</span>', '<span class="brand">AI Inflection Points</span>')
-rep("<h1>Media Inflection Points</h1>", "<h1>AI Inflection Points</h1>")
+rep("<title>Media Inflection Points</title>", "<title>AI Inflection Points in Media Creation</title>")
+rep('<span class="brand">Media Inflection Points</span>', '<span class="brand">AI Inflection Points in Media Creation</span>')
+rep("<h1>Media Inflection Points</h1>", "<h1>AI Inflection Points in Media Creation</h1>")
 p0 = s.index("<p>How people have made and shared meaning"); p1 = s.index("</p>", p0) + 4
 s = s[:p0] + ('<p>How machines learned to make media, from Lovelace’s 1843 notes to today’s models. One root, <b>AI models</b>, '
               'branches into how AI <b>finds and reads</b> (research &amp; documents) and what it <b>makes</b>: <b>writing</b>, <b>voice &amp; music</b>, <b>images</b>, <b>graphic design</b>, <b>video</b>, <b>code</b> and '

@@ -9,7 +9,7 @@
    "text": "People hand off work that runs for hours or days, such as a full research report, a site build, or a season of social posts. More of the human job becomes assigning work and checking it, which only works if you could do the work yourself.",
    "from": [
     "Claude Cowork: a coding agent for everyday files",
-    "GPT-5.6 and ChatGPT Work: delegating whole jobs",
+    "GPT-5.6 and ChatGPT Work: decks, docs and sites",
     "Claude Opus 4.8: hundreds of subagents at once"
    ]
   },
@@ -18,9 +18,9 @@
    "title": "Top-tier ability gets cheap",
    "text": "The cost of a given level of ability keeps falling fast. What only the best models could do in early 2026 probably runs cheaply in 2027, and more of it on phones and laptops.",
    "from": [
-    "GPT-5.5: the same agent work with fewer tokens",
-    "Claude Opus 5.5: Fable 5.1 quality at 40% less",
-    "Claude Haiku 5.5: a cheap model with an effort dial"
+    "GPT-5.5: better docs, sheets and decks",
+    "Claude Opus 5.5: plainer writing, 40% cheaper",
+    "Claude Haiku 5.5: cheap summaries and chart reading"
    ]
   },
   {
@@ -30,7 +30,7 @@
    "from": [
     "Claude Fable 5: Mythos-class, with a safety fallback",
     "US government orders a released model offline",
-    "Gemini 3.5 Flash Cyber: a model only for defenders"
+    "Gemini 3.6 Flash: better docs and charts for all"
    ]
   },
   {

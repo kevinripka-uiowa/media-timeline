@@ -3,7 +3,7 @@
 Two interactive timelines of the moments that changed how people make media.
 
 - **Media timeline** (`media-timeline.html`): language and visual roots branching into writing, audio, graphic design, web, photo, video, XR and AI.
-- **AI timeline** (`ai-timeline.html`): AI models as the root, branching into research, writing, voice, images, design, video, code and XR.
+- **AI timeline** (`ai-timeline.html`, "AI Inflection Points in Media Creation"): AI models as the root, branching into research, writing, voice, images, design, video, code and XR.
 
 Live site: https://kevinripka-uiowa.github.io/media-timeline/
 
@@ -15,5 +15,9 @@ Live site: https://kevinripka-uiowa.github.io/media-timeline/
 - `docs/` is the GitHub Pages site. `python3 make_site.py` rebuilds `docs/media.html` and `docs/ai.html` from the two root pages, giving them a full HTML document and site-relative cross-links. `docs/index.html` is the hand-written chooser page.
 
 After changing either timeline, run `python3 make_site.py` and commit `docs/`.
+
+## Keeping it current
+
+The Monday "Weekly media digest" task flags news that might belong on either timeline. It writes proposed rows to `timeline-candidates/YYYY-MM-DD.json` (kept out of git). Each entry says which timeline, whether it's a new row or an update to an existing one, and why, plus a full row in the format below. New AI-page rows go in `ai-build/extra.json` (or a new `out_*.json` added to `build.py`); media-page rows go straight into `media-timeline.html`. Then rebuild, run `make_site.py`, check, and push.
 
 Row format: `[lane, year, date label, title, note, professionals, public, flags (k = key, c = contested), sources, kind (tool/practice/fix)]`.
