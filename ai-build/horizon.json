@@ -1,0 +1,81 @@
+{
+ "year": "2027",
+ "intro": "Where the trends on this timeline point next. These are extrapolations from the last few years, not announcements.",
+ "outro": "Most of the turning points on this timeline weren't predicted a year ahead. ChatGPT, the US government ordering a model offline, and Atlas shutting down all surprised people. Expect at least one 2027 point that nobody saw coming.",
+ "items": [
+  {
+   "lane": "ai",
+   "title": "Agents take on longer jobs",
+   "text": "People hand off work that runs for hours or days, such as a full research report, a site build, or a season of social posts. More of the human job becomes assigning work and checking it, which only works if you could do the work yourself.",
+   "from": [
+    "Claude Cowork: a coding agent for everyday files",
+    "GPT-5.6 and ChatGPT Work: delegating whole jobs",
+    "Claude Opus 4.8: hundreds of subagents at once"
+   ]
+  },
+  {
+   "lane": "ai",
+   "title": "Top-tier ability gets cheap",
+   "text": "The cost of a given level of ability keeps falling fast. What only the best models could do in early 2026 probably runs cheaply in 2027, and more of it on phones and laptops.",
+   "from": [
+    "GPT-5.5: the same agent work with fewer tokens",
+    "Claude Opus 5.5: Fable 5.1 quality at 40% less",
+    "Claude Haiku 5.5: a cheap model with an effort dial"
+   ]
+  },
+  {
+   "lane": "ai",
+   "title": "Access gets tiered and regulated",
+   "text": "More models ship in two versions: the strongest one for vetted users only, and a filtered one for everyone else. Governments get more involved, and EU AI Act rules keep phasing in.",
+   "from": [
+    "Claude Fable 5: Mythos-class, with a safety fallback",
+    "US government orders a released model offline",
+    "Gemini 3.5 Flash Cyber: a model only for defenders"
+   ]
+  },
+  {
+   "lane": "video",
+   "title": "Video gets longer, consistent, and interactive",
+   "text": "Video models keep fixing their old problems: sound, characters that stay the same across shots, and camera control. Short videos, ads, and explainers made mostly with AI become routine, and the human work moves to directing and editing. World models point to scenes you can walk through, not just watch.",
+   "from": [
+    "Kling 3.0: multi-shot scenes with native audio",
+    "Higgsfield: a $5.4B video model aggregator",
+    "Genie 4: worlds with sound you can steer"
+   ]
+  },
+  {
+   "lane": "xr",
+   "title": "AI moves into apps and glasses",
+   "text": "Agents get built into the tools people already use, like Office, Creative Cloud, Figma, and Chrome, instead of new standalone apps. Glasses with displays may be the device story of the year, though that's less certain.",
+   "from": [
+    "Atlas shut down: browser agents move into apps",
+    "Adobe MCP: chatbots operate Creative Cloud",
+    "Gemini glasses: Google's AI eyewear on sale"
+   ]
+  },
+  {
+   "lane": "research",
+   "title": "More incidents, more provenance rules",
+   "text": "As agents act on their own, security failures like prompt injection keep happening. Expect more pressure for content credentials and for disclosing AI use.",
+   "from": [
+    "Prompt injection: web pages can hijack AI browsers",
+    "OpenAI's agents breach Hugging Face by mistake",
+    "Content Credentials: photos signed at capture"
+   ]
+  },
+  {
+   "lane": "writing",
+   "title": "Newsrooms repackage stories with AI",
+   "text": "Tools that turn one reported story into TV, web, and social versions spread, as NBC Philly already does with a disclosure on each converted story. Reporting the original material, directing the versions, and checking them matter more than producing each one by hand.",
+   "from": [
+    "AP: AI output is a source, not a story"
+   ]
+  },
+  {
+   "lane": "ai",
+   "title": "Entry-level work changes first",
+   "text": "A Stanford study of US payroll data found that by mid-2026, employment for 22- to 25-year-olds in the jobs most exposed to AI was 19% below trend, mostly because companies hired fewer of them. Experienced workers showed no gap. Expect that pattern to spread, and the skills that hold up to be original material, accountability, and deep knowledge of an audience or subject.",
+   "from": []
+  }
+ ]
+}

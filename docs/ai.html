@@ -93,6 +93,31 @@ button{font:inherit;color:inherit}
 /* overview */
 .overview{position:absolute;left:0;right:0;bottom:0;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);overflow:auto;display:flex;flex-direction:column;gap:18px;padding-block:28px 20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:opacity .55s ease,transform .6s cubic-bezier(.5,0,.2,1);transform-origin:12% 60%}
 .overview.leaving{opacity:0;transform:scale(1.9);pointer-events:none}
+/* horizon: zoomed-out view after the end of the timeline */
+.horizon{position:absolute;left:0;right:0;bottom:0;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);overflow:auto;display:flex;flex-direction:column;gap:20px;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:opacity .55s ease,transform .7s cubic-bezier(.5,0,.2,1);transform-origin:96% 45%}
+.horizon.leaving{opacity:0;transform:scale(2.6);pointer-events:none}
+.hz-head{max-width:1200px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 48px;align-items:end}
+.hz-head{margin-top:12px;padding-top:20px;border-top:1px solid var(--line)}
+.hz-head h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,44px);line-height:1;letter-spacing:-.025em}
+.hz-head h2 span{color:var(--muted)}
+.hz-head p{margin:0;max-width:60ch;line-height:1.5;color:var(--muted);font-size:15px}
+.hz-map{position:relative;flex:none}
+.hz-map svg{display:block;width:100%;height:auto}
+.hz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;max-width:1400px}
+.hz-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.hz-card h3{margin:0;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.15;letter-spacing:-.01em}
+.hz-card p{margin:0;line-height:1.5;font-size:14px}
+.hz-from{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.hz-from small{width:100%;font-size:11.5px;color:var(--muted)}
+.hz-from button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:12px;line-height:1.3;cursor:pointer;text-align:left}
+.hz-from button:hover{border-color:var(--muted)}
+.hz-foot{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;max-width:1400px}
+.hz-foot p{margin:0;max-width:72ch;line-height:1.5;color:var(--muted);font-size:14px}
+.hz-btns{display:flex;flex-wrap:wrap;gap:10px}
+.hz-go{position:absolute;z-index:3;transform:translateY(-50%)}
+.hz-up{display:inline;border:0;background:none;padding:0;color:var(--fg);font-size:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hz-up:hover{color:var(--fg)}
+@media (max-width:640px){.hz-head{grid-template-columns:minmax(0,1fr)}}
 .ov-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end;max-width:1200px}
 .ov-head h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,72px);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
 .ov-head p{margin:0;max-width:60ch;line-height:1.5;color:var(--muted);font-size:15px}
@@ -177,7 +202,7 @@ button{font:inherit;color:inherit}
   .btn .t{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .overview,.drawer,.scrim{transition:none}
+  .overview,.horizon,.drawer,.scrim{transition:none}
   .hint svg,.ev.flash .dot{animation:none}
 }
 </style>
@@ -228,6 +253,23 @@ button{font:inherit;color:inherit}
         <span><i class="lg-c"></i>Contested date</span>
       </div>
       <button class="hint" id="begin">Scroll to begin <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5"/></svg></button>
+    </div>
+  </section>
+
+  <section class="horizon leaving" id="horizon" aria-label="On the horizon" hidden>
+    <div class="ov-head" id="hzTop"></div>
+    <div class="hz-map" id="hzMap" aria-hidden="true"></div>
+    <div class="hz-head">
+      <h2>On the horizon: <span id="hzYear"></span></h2>
+      <p><span id="hzIntro"></span> <button class="hz-up" id="hzUp">Scroll up to return to the timeline ↑</button></p>
+    </div>
+    <div class="hz-grid" id="hzGrid"></div>
+    <div class="hz-foot">
+      <p id="hzOutro"></p>
+      <div class="hz-btns">
+        <button class="btn" id="hzBack">← Back to the timeline</button>
+        <button class="btn" id="hzOverview">Overview</button>
+      </div>
     </div>
   </section>
 
@@ -565,6 +607,7 @@ const KIND_FIX={};
 EVENTS.forEach(e=>{if(KIND_FIX[e.t])e.kind=KIND_FIX[e.t]});
 /* Generative AI points reach into the media lane they produce. Keyed by title prefix. */
 const REACH={};
+const HORIZON={"year": "2027", "intro": "Where the trends on this timeline point next. These are extrapolations from the last few years, not announcements.", "outro": "Most of the turning points on this timeline weren't predicted a year ahead. ChatGPT, the US government ordering a model offline, and Atlas shutting down all surprised people. Expect at least one 2027 point that nobody saw coming.", "items": [{"lane": "ai", "title": "Agents take on longer jobs", "text": "People hand off work that runs for hours or days, such as a full research report, a site build, or a season of social posts. More of the human job becomes assigning work and checking it, which only works if you could do the work yourself.", "from": ["Claude Cowork: a coding agent for everyday files", "GPT-5.6 and ChatGPT Work: delegating whole jobs", "Claude Opus 4.8: hundreds of subagents at once"]}, {"lane": "ai", "title": "Top-tier ability gets cheap", "text": "The cost of a given level of ability keeps falling fast. What only the best models could do in early 2026 probably runs cheaply in 2027, and more of it on phones and laptops.", "from": ["GPT-5.5: the same agent work with fewer tokens", "Claude Opus 5.5: Fable 5.1 quality at 40% less", "Claude Haiku 5.5: a cheap model with an effort dial"]}, {"lane": "ai", "title": "Access gets tiered and regulated", "text": "More models ship in two versions: the strongest one for vetted users only, and a filtered one for everyone else. Governments get more involved, and EU AI Act rules keep phasing in.", "from": ["Claude Fable 5: Mythos-class, with a safety fallback", "US government orders a released model offline", "Gemini 3.5 Flash Cyber: a model only for defenders"]}, {"lane": "video", "title": "Video gets longer, consistent, and interactive", "text": "Video models keep fixing their old problems: sound, characters that stay the same across shots, and camera control. Short videos, ads, and explainers made mostly with AI become routine, and the human work moves to directing and editing. World models point to scenes you can walk through, not just watch.", "from": ["Kling 3.0: multi-shot scenes with native audio", "Higgsfield: a $5.4B video model aggregator", "Genie 4: worlds with sound you can steer"]}, {"lane": "xr", "title": "AI moves into apps and glasses", "text": "Agents get built into the tools people already use, like Office, Creative Cloud, Figma, and Chrome, instead of new standalone apps. Glasses with displays may be the device story of the year, though that's less certain.", "from": ["Atlas shut down: browser agents move into apps", "Adobe MCP: chatbots operate Creative Cloud", "Gemini glasses: Google's AI eyewear on sale"]}, {"lane": "research", "title": "More incidents, more provenance rules", "text": "As agents act on their own, security failures like prompt injection keep happening. Expect more pressure for content credentials and for disclosing AI use.", "from": ["Prompt injection: web pages can hijack AI browsers", "OpenAI's agents breach Hugging Face by mistake", "Content Credentials: photos signed at capture"]}, {"lane": "writing", "title": "Newsrooms repackage stories with AI", "text": "Tools that turn one reported story into TV, web, and social versions spread, as NBC Philly already does with a disclosure on each converted story. Reporting the original material, directing the versions, and checking them matter more than producing each one by hand.", "from": ["AP: AI output is a source, not a story"]}, {"lane": "ai", "title": "Entry-level work changes first", "text": "A Stanford study of US payroll data found that by mid-2026, employment for 22- to 25-year-olds in the jobs most exposed to AI was 19% below trend, mostly because companies hired fewer of them. Experienced workers showed no gap. Expect that pattern to spread, and the skills that hold up to be original material, accountability, and deep knowledge of an audience or subject.", "from": []}]};
 EVENTS.forEach(e=>{if(e.lane!=="ai")return;const k=Object.keys(REACH).filter(k=>e.t.startsWith(k)).sort((a,b)=>b.length-a.length)[0];if(k)e.to=REACH[k]});
 const KIND_LABEL={tool:"New tool",practice:"Change in practice",fix:"Problem solved"};
 const BY_LANE={};LANES.forEach(l=>BY_LANE[l.id]=EVENTS.filter(e=>e.lane===l.id).sort((a,b)=>a.y-b.y));
@@ -591,6 +634,8 @@ canvas.style.width=TOTAL+"px";
   }
   bands.innerHTML=bh;axis.innerHTML=ah;
   const now=document.createElement("div");now.className="now";now.style.left=X(2026.92)+"px";now.innerHTML="<span>Now</span>";canvas.appendChild(now);
+  if(HORIZON.items.length){const g=document.createElement("button");g.className="hint hz-go";g.id="hzGo";g.style.left=(X(BP[BP.length-1])+24)+"px";g.style.top="50%";
+    g.innerHTML=`On the horizon: ${HORIZON.year} <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5"/></svg>`;canvas.appendChild(g)}
 })();
 
 /* ---------- lanes ---------- */
@@ -679,8 +724,8 @@ lanesEl.addEventListener("pointerover",ev=>{const b=ev.target.closest(".ev");if(
 lanesEl.addEventListener("pointerout",ev=>{const b=ev.target.closest(".ev");if(b){const e=EVENTS[b.dataset.i];if(e!==current)markReach(e,false)}});
 
 /* ---------- overview ---------- */
-function drawOverview(){
-  const host=$("ovMap"),W=Math.max(320,host.clientWidth);
+function drawOverview(host){
+  host=host||$("ovMap");if(!host.clientWidth&&host.id==="ovMap"&&ov.hidden)return;const W=Math.max(320,host.clientWidth);
   const narrow=W<640,padL=narrow?92:150,padR=16,rowH=narrow?24:30,axisH=34;
   const OX=y=>padL+raw(y)/INNER*(W-padL-padR);
   const lay={};LANES.forEach((l,i)=>lay[l.id]={lineY:axisH+14+i*rowH});
@@ -714,27 +759,33 @@ function enter(scrollX){
   stage.focus({preventScroll:true});
 }
 function showOverview(){
-  ovOpen=true;ov.hidden=false;closeCard();
+  if(hzOpen)closeHorizon(true);
+  ovOpen=true;ov.hidden=false;closeCard();drawOverview();
   requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.remove("leaving")));
 }
 $("begin").onclick=()=>enter(0);
 $("toOverview").onclick=showOverview;
 addEventListener("wheel",ev=>{
   if(drawer.classList.contains("open")||card.contains(ev.target))return;
+  if(hzOpen)return;
   if(ovOpen){ev.preventDefault();if(Math.abs(ev.deltaY)+Math.abs(ev.deltaX)>2)enter(0);return}
   if(performance.now()<lockUntil){ev.preventDefault();return}
   if(stage.contains(ev.target)&&!ev.ctrlKey&&Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&!ev.shiftKey){
     ev.preventDefault();stage.scrollLeft+=ev.deltaY*(ev.deltaMode===1?32:ev.deltaMode===2?stage.clientWidth:1);
   }
+  if(stage.contains(ev.target))overscroll(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)?ev.deltaY:ev.deltaX);
 },{passive:false});
 let ty=null,tx=null;
 ov.addEventListener("touchstart",e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
 ov.addEventListener("touchmove",e=>{if(ty==null)return;const dy=e.touches[0].clientY-ty,dx=e.touches[0].clientX-tx;if(Math.abs(dx)>40||(dy<-40&&ov.scrollTop+ov.clientHeight>=ov.scrollHeight-2)){ty=null;enter(0)}},{passive:true});
 addEventListener("keydown",ev=>{
   if(ev.target.matches("input"))return;
+  if(ev.key==="Escape"&&hzOpen&&!drawer.classList.contains("open")){closeHorizon();return}
   if(ev.key==="Escape"){if(drawer.classList.contains("open"))closeDrawer();else if(!card.hidden)closeCard();return}
   if(drawer.classList.contains("open"))return;
   const k=ev.key;
+  if(hzOpen){if(k==="Escape"||k==="ArrowLeft"&&!ev.target.closest(".hz-grid")){ev.preventDefault();closeHorizon()}return}
+  if(!ovOpen&&HORIZON.items.length&&atEnd()&&["ArrowRight","PageDown","End"].includes(k)&&!ev.target.closest(".card")){ev.preventDefault();showHorizon();return}
   if(ovOpen){if(["ArrowRight","ArrowDown","PageDown"," ","End"].includes(k)&&!ev.target.matches("button")){ev.preventDefault();enter(0)}return}
   const vw=stage.clientWidth,opts={behavior:reduced?"auto":"smooth"};
   const m={ArrowRight:240,ArrowLeft:-240,PageDown:vw*.85,PageUp:-vw*.85};
@@ -742,6 +793,64 @@ addEventListener("keydown",ev=>{
   else if(k==="Home"){ev.preventDefault();stage.scrollTo({left:0,...opts})}
   else if(k==="End"){ev.preventDefault();stage.scrollTo({left:TOTAL,...opts})}
 });
+
+/* ---------- on the horizon ---------- */
+var hzOpen=false;let hzPush=0,hzT=0;
+const hz=$("horizon");
+function atEnd(){return stage.scrollLeft+stage.clientWidth>=stage.scrollWidth-4}
+function overscroll(d){
+  if(!HORIZON.items.length||ovOpen||hzOpen)return;
+  if(!atEnd()||d<=0){hzPush=0;return}
+  clearTimeout(hzT);hzT=setTimeout(()=>hzPush=0,700);
+  hzPush+=d;if(hzPush>420){hzPush=0;showHorizon()}
+}
+function escH(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])}
+function buildHorizon(){
+  const top=ov.querySelector(".ov-head").cloneNode(true);$("hzTop").replaceChildren(...top.childNodes);
+  $("hzYear").textContent=HORIZON.year;$("hzIntro").textContent=HORIZON.intro;$("hzOutro").textContent=HORIZON.outro;
+  const byT={};EVENTS.forEach(e=>byT[e.t]=e);
+  $("hzGrid").innerHTML=HORIZON.items.map(it=>{
+    const from=(it.from||[]).filter(t=>byT[t]);
+    return `<article class="hz-card" style="--c:var(--${it.lane})"><span class="chip">${escH((LANES.find(l=>l.id===it.lane)||{}).name||"")}</span><h3>${escH(it.title)}</h3><p>${escH(it.text)}</p>`+
+      (from.length?`<div class="hz-from"><small>Points that lead here</small>${from.map(t=>`<button data-i="${byT[t].i}">${escH(t)}</button>`).join("")}</div>`:"")+`</article>`}).join("");
+}
+function drawHorizonMap(){
+  const m=$("hzMap");drawOverview(m);m.onclick=null;
+  const c=m.querySelector("svg");if(c){c.removeAttribute("role");c.removeAttribute("aria-label");c.querySelectorAll("[data-lane]").forEach(n=>{n.removeAttribute("data-lane");n.style.cursor=""})}
+}
+function showHorizon(){
+  if(hzOpen||!HORIZON.items.length)return;hzOpen=true;closeCard();
+  hz.hidden=false;hz.scrollTop=0;drawHorizonMap();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>hz.classList.remove("leaving")));
+  setTimeout(()=>$("hzBack").focus({preventScroll:true}),reduced?0:500);
+}
+function closeHorizon(instant){
+  if(!hzOpen)return;hzOpen=false;hzPush=0;lockUntil=performance.now()+650;
+  hz.classList.add("leaving");setTimeout(()=>{hz.hidden=true},instant||reduced?0:600);
+  stage.scrollLeft=stage.scrollWidth;onScroll();stage.focus({preventScroll:true});
+}
+if(HORIZON.items.length){
+  buildHorizon();
+  $("hzBack").onclick=()=>closeHorizon();
+  $("hzUp").onclick=()=>closeHorizon();
+  let up=0,upT=0;
+  hz.addEventListener("wheel",ev=>{
+    const d=Math.abs(ev.deltaY)>=Math.abs(ev.deltaX)?(hz.scrollTop<=0?ev.deltaY:0):ev.deltaX;
+    if(d>=0){up=0;return}
+    clearTimeout(upT);upT=setTimeout(()=>up=0,600);
+    up-=d*(ev.deltaMode===1?32:1);if(up>260){up=0;closeHorizon()}
+  },{passive:true});
+  let hy=null,hx=null;
+  hz.addEventListener("touchstart",e=>{hy=hz.scrollTop<=0?e.touches[0].clientY:null;hx=e.touches[0].clientX},{passive:true});
+  hz.addEventListener("touchmove",e=>{const t=e.touches[0];if((hy!=null&&t.clientY-hy>80)||t.clientX-hx>90){hy=null;hx=1e9;closeHorizon()}},{passive:true});
+  $("hzOverview").onclick=showOverview;
+  $("hzGrid").addEventListener("click",ev=>{const b=ev.target.closest("button[data-i]");if(!b)return;closeHorizon(true);jump(EVENTS[+b.dataset.i])});
+  canvas.addEventListener("click",ev=>{if(ev.target.closest("#hzGo"))showHorizon()});
+  let sx=null;
+  stage.addEventListener("touchstart",e=>{sx=atEnd()?e.touches[0].clientX:null},{passive:true});
+  stage.addEventListener("touchmove",e=>{if(sx!=null&&sx-e.touches[0].clientX>90&&atEnd()){sx=null;showHorizon()}},{passive:true});
+  const dh=document.createElement("button");dh.className="d-ov";dh.textContent="On the horizon: "+HORIZON.year;dh.onclick=()=>{closeDrawer();if(ovOpen)enter(TOTAL);showHorizon()};$("eras").appendChild(dh);
+}
 
 /* ---------- header status ---------- */
 let raf=0;
@@ -828,7 +937,7 @@ $("dOverview").onclick=()=>{closeDrawer();showOverview()};
 
 /* ---------- boot ---------- */
 layout();drawOverview();onScroll();
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();drawOverview();onScroll()},150)});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();drawOverview();onScroll();if(hzOpen)drawHorizonMap()},150)});
 </script>
 
 <a class="home-link" href="./" style="position:fixed;left:12px;bottom:12px;z-index:50;font:600 13px/1 var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 12px;text-decoration:none">← All timelines</a>

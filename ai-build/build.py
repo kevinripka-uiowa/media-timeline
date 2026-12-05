@@ -101,6 +101,10 @@ s = s[:e0] + 'const ERA=[["Imagining machines","1840–1950"],["Symbolic AI","19
 r0 = s.index("const REACH={"); r1 = s.index("};", r0) + 2
 s = s[:r0] + "const REACH={};" + s[r1:]
 
+# ---- on the horizon ----
+h0 = s.index("const HORIZON="); h1 = s.index("\n", h0)
+s = s[:h0] + "const HORIZON=" + json.dumps(json.load(open(os.path.join(SP, "horizon.json"))), ensure_ascii=False) + ";" + s[h1:]
+
 # ---- colours ----
 light_old = """  --language:#22409A; --writing:#2E68CC; --audio:#08798A; --ai:#16181D;
   --visual:#A3361B; --graphic:#C85A0A; --web:#9E7200; --photo:#B8164F; --video:#D63A24; --vr:#84387D; --ar:#A44F97;"""
