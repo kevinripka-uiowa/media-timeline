@@ -289,7 +289,7 @@ button{font:inherit;color:inherit}
 <script>
 /* ---------- scale ---------- */
 const BP=[1840,1950,1980,2012,2017,2022,2027];
-const SW=[1100,1100,1700,1900,3800,18000];
+const SW=[1100,1100,1700,1900,3800,18163];
 const STEP=[10,5,2,1,1,1];
 const ERA=[["Imagining machines","1840–1950"],["Symbolic AI","1950–1980"],["Machine learning","1980–2012"],["Deep learning","2012–2017"],["Transformers","2017–2022"],["Generative AI","2022–now"]];
 const LEFT=200, RIGHT=380, AXIS_H=58, LINE_Y=14, ROW_H=17;
@@ -690,7 +690,7 @@ function curve(bx,py,cy,dx){return `M${bx-dx} ${py} C${bx-dx*.35} ${py} ${bx-dx*
 function laneSvg(Xf,lay,dx,sw){
   let s="";
   LANES.forEach(l=>{
-    const y=lay[l.id].lineY,c=`var(--${l.id})`,endX=Xf(2026.92);
+    const y=lay[l.id].lineY,c=`var(--${l.id})`,endX=Xf(2026.95);
     if(l.pre!=null)s+=`<path d="M${Xf(l.pre)} ${y}H${Xf(l.start)}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="2 5" opacity=".55" fill="none"/>`;
     s+=`<path d="M${Xf(l.start)} ${y}H${endX}" stroke="${c}" stroke-width="${sw*(l.parent||l.cross?1:1.6)}" ${l.cross?'stroke-dasharray="7 5"':''} fill="none"/>`;
     if(l.parent){const py=lay[l.parent].lineY,bx=Xf(l.start);s+=`<path d="${curve(bx,py,y,dx)}" stroke="${c}" stroke-width="${sw}" fill="none"/>`}

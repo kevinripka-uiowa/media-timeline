@@ -57,6 +57,8 @@ for r in out:
     if r[3] in fix:
         for k, v in fix[r[3]].items(): r[int(k)] = v
 out.sort(key=lambda r: (r[1]))
+PX_PER_EVENT = 81.45  # px per event since 2022 (18000px held 221 events)
+LAST_Y = max(r[1] for r in out)
 LANES_ORDER = ["ai", "research", "writing", "audio", "images", "graphic", "video", "code", "xr"]
 for r in out:
     assert r[0] in LANES_ORDER, r
@@ -92,7 +94,12 @@ s = s[:l0] + "const LANES=[\n " + ",\n ".join(lanes) + "\n]" + s[l1:]
 
 # ---- scale ----
 rep("const BP=[-320000,-60000,-10000,0,1400,1800,1900,1980,2010,2027];", "const BP=[1840,1950,1980,2012,2017,2022,2027];")
-rep("const SW=[700,900,1500,1100,1700,2300,3000,3600,7400];", "const SW=[1100,1100,1700,1900,3800,18000];")
+# The 2022-now segment grows with the number of events in it, so adding rows lengthens the timeline.
+N_GEN = sum(1 for r in out if r[1] >= 2022)
+GEN_W = round(N_GEN * PX_PER_EVENT)
+print("generative-era events:", N_GEN, "segment width:", GEN_W)
+rep("endX=Xf(2026.92)", "endX=Xf(%.2f)" % (LAST_Y + 0.02))
+rep("const SW=[700,900,1500,1100,1700,2300,3000,3600,7400];", "const SW=[1100,1100,1700,1900,3800,%d];" % GEN_W)
 rep("const STEP=[50000,10000,1000,200,50,10,5,2,1];", "const STEP=[10,5,2,1,1,1];")
 e0 = s.index("const ERA=["); e1 = span(s, e0 + len("const ERA="))
 s = s[:e0] + 'const ERA=[["Imagining machines","1840–1950"],["Symbolic AI","1950–1980"],["Machine learning","1980–2012"],["Deep learning","2012–2017"],["Transformers","2017–2022"],["Generative AI","2022–now"]]' + s[e1:]
