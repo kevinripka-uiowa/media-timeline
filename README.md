@@ -14,7 +14,7 @@ Live site: https://kevinripka-uiowa.github.io/media-timeline/
 - **On the horizon** (AI page only): after the last point, scrolling on or clicking "On the horizon" zooms out to a 2027 outlook. Its content lives in `ai-build/horizon.json`. Each item names the timeline titles that lead to it (`from`), which become clickable chips. The media page has the same code with an empty `HORIZON`, so it stays off there.
 - `docs/` is the GitHub Pages site. `python3 make_site.py` rebuilds `docs/media.html` and `docs/ai.html` from the two root pages, giving them a full HTML document and site-relative cross-links. `docs/index.html` is the hand-written chooser page.
 
-On the AI page the 2022–now stretch scales with its event count (`PX_PER_EVENT` in `build.py`), and the lane lines end at the latest event, so new rows lengthen the timeline.
+On the AI page the 2022–now stretch scales with its event count (`PX_PER_EVENT` in `build.py`), and the lane lines and both "Now" markers sit just after the latest event, so new rows lengthen the timeline.
 
 After changing either timeline, run `python3 make_site.py` and commit `docs/`.
 

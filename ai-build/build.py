@@ -98,7 +98,10 @@ rep("const BP=[-320000,-60000,-10000,0,1400,1800,1900,1980,2010,2027];", "const 
 N_GEN = sum(1 for r in out if r[1] >= 2022)
 GEN_W = round(N_GEN * PX_PER_EVENT)
 print("generative-era events:", N_GEN, "segment width:", GEN_W)
-rep("endX=Xf(2026.92)", "endX=Xf(%.2f)" % (LAST_Y + 0.02))
+NOW_Y = "%.2f" % (LAST_Y + 0.02)  # lane lines and both 'Now' markers end here
+rep("endX=Xf(2026.92)", "endX=Xf(%s)" % NOW_Y)
+rep("now.style.left=X(2026.92)", "now.style.left=X(%s)" % NOW_Y)
+rep("OX(2026.92)", "OX(%s)" % NOW_Y, 2)
 rep("const SW=[700,900,1500,1100,1700,2300,3000,3600,7400];", "const SW=[1100,1100,1700,1900,3800,%d];" % GEN_W)
 rep("const STEP=[50000,10000,1000,200,50,10,5,2,1];", "const STEP=[10,5,2,1,1,1];")
 e0 = s.index("const ERA=["); e1 = span(s, e0 + len("const ERA="))
