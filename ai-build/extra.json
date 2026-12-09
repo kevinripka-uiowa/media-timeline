@@ -202,5 +202,29 @@
   "",
   "https://github.com/huggingface/transformers|W:Hugging_Face",
   "tool"
+ ],
+ [
+  "graphic",
+  2026.93,
+  "8 Dec 2026",
+  "Nano Banana 3: flat images split into editable layers",
+  "Google's new image model can split a flat image into separate layers (background, objects, text) and fill in what was hidden behind each piece. It also makes backgrounds transparent, recolors by hex code, restyles text by font name, and can output SVG with live editable text. It is free in the Gemini app and Search, and in Flow, Adobe, Figma and the paid API. Every image carries a SynthID watermark and C2PA credentials.",
+  "",
+  "Free in the Gemini app and Search, 8 Dec 2026",
+  "",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/|https://9to5google.com/2026/12/08/nano-banana-3-launch/",
+  "fix"
+ ],
+ [
+  "graphic",
+  2026.93,
+  "8 Dec 2026",
+  "Canva Cora: one agent for the whole design suite",
+  "Canva replaced a dozen specialized agents with a single agent that makes presentations, documents, websites, social posts and video as editable Canva designs. It pulls context from Slack, Gmail and Notion and keeps working in the cloud when the laptop is closed. It follows the paused Canva AI 2.0 rollout and a 22% layoff. Canva says delivery cost fell more than 90%, a figure that has not been independently verified.",
+  "",
+  "Rolling out to free and Pro users worldwide, Dec 2026",
+  "c",
+  "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/|https://diginomica.com/canva-launches-cora-conversational-ai-orchestrates-end-end-visual-design-projects|https://thenextweb.com/news/canva-cora-ai-agent-jumped-the-gun",
+  "tool"
  ]
 ]
