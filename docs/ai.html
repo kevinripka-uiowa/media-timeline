@@ -227,6 +227,42 @@ body{-webkit-font-smoothing:antialiased}
   .site-top{padding:18px 20px 14px}
   .site-top nav{grid-column:1 / 13;margin-top:6px;gap:4px 18px}
 }
+/* phones: a menu button opens the nav as a full-screen overlay, as on kevinripka.com
+   (the script adds .has-menu and the button; without it the nav wraps as above) */
+.menu-btn{display:none}
+@media (max-width:760px){
+  .has-menu .site-top{align-items:center;padding-top:14px;padding-bottom:12px}
+  .has-menu .site-top .name{grid-column:1 / 11;grid-row:1;position:relative;z-index:31}
+  .has-menu .menu-btn{display:block;grid-column:11 / 13;grid-row:1;justify-self:end;position:relative;z-index:31;
+    width:44px;height:36px;margin-right:-8px;padding:0;border:0;background:none;color:#111;cursor:pointer}
+  .menu-btn .mb{position:absolute;left:8px;right:8px;height:3px;background:currentColor;transition:transform .2s,top .2s}
+  .menu-btn .mb:nth-child(1){top:11px}
+  .menu-btn .mb:nth-child(2){top:22px}
+  .menu-btn:focus-visible,.site-top a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .menu-open .menu-btn .mb:nth-child(1){top:16px;transform:rotate(45deg)}
+  .menu-open .menu-btn .mb:nth-child(2){top:16px;transform:rotate(-45deg)}
+  .has-menu .site-top nav{position:fixed;inset:0;z-index:30;margin:0;background:#fff;
+    display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:88px 20px 40px;overflow-y:auto;
+    font-size:clamp(34px,10vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1;
+    visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s}
+  .has-menu .site-top nav a{border-top:1px solid #111;padding:14px 0 18px}
+  .has-menu .site-top nav a:last-child{border-bottom:1px solid #111}
+  .menu-open .site-top nav{visibility:visible;opacity:1;transition:opacity .15s}
+  .menu-open .site-top nav a{animation:menuRiso .4s steps(4) both}
+  .menu-open .site-top nav a:nth-child(2){animation-delay:.04s}
+  .menu-open .site-top nav a:nth-child(3){animation-delay:.08s}
+  .menu-open .site-top nav a:nth-child(4){animation-delay:.12s}
+  .menu-open .site-top nav a:nth-child(5){animation-delay:.16s}
+}
+@keyframes menuRiso{
+  0%{text-shadow:.06em 0 var(--red),-.06em 0 var(--blue);transform:translateX(-.04em)}
+  50%{text-shadow:-.04em 0 var(--red),.03em 0 var(--blue);transform:translateX(.02em)}
+  100%{text-shadow:none;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu-open .site-top nav a{animation:none}
+  .has-menu .site-top nav,.menu-btn .mb{transition:none}
+}
 .app{top:var(--sh,53px)}
 /* line the timeline's edges up with the site's 40px margin (20px on phones) */
 .bar,.overview,.horizon{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
@@ -1019,6 +1055,44 @@ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout
   function fit() { document.documentElement.style.setProperty('--sh', h.offsetHeight + 'px'); }
   fit(); addEventListener('resize', fit);
   if (document.fonts) document.fonts.ready.then(fit);
+})();
+// Phones: a button that opens the nav as a full-screen overlay (same as kevinripka.com).
+(function () {
+  var top = document.querySelector('.site-top'), nav = top.querySelector('nav');
+  var root = document.documentElement;
+  nav.id = 'site-nav';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menu-btn';
+  btn.setAttribute('aria-controls', 'site-nav');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Menu');
+  btn.innerHTML = '<span class="mb"></span><span class="mb"></span>';
+  top.appendChild(btn);
+  root.classList.add('has-menu');
+  function isOpen() { return root.classList.contains('menu-open'); }
+  function set(open) {
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (open) nav.querySelector('a').focus();
+  }
+  btn.addEventListener('click', function () { set(!isOpen()); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  // capture phase, so the timeline's own keys don't act while the menu is open
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); set(false); btn.focus(); return; }
+    if (e.key === 'Tab') {
+      var items = [].slice.call(nav.querySelectorAll('a')).concat(btn);
+      var i = items.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+      return;
+    }
+    e.stopPropagation();
+  }, true);
+  matchMedia('(max-width: 760px)').addEventListener('change', function (m) { if (!m.matches) set(false); });
 })();
 </script>
 </body>
