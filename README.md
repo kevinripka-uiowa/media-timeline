@@ -3,7 +3,7 @@
 Two interactive timelines of the moments that changed how people make media.
 
 - **Media timeline** (`media-timeline.html`): language and visual roots branching into writing, audio, graphic design, web, photo, video, XR and AI.
-- **AI timeline** (`ai-timeline.html`, "AI Inflection Points in Media Creation"): AI models as the root, branching into research, writing, voice, images, design, video, code and XR.
+- **AI timeline** (`ai-timeline.html`, "AI Inflection Points in Media Creation"): AI models as the root, branching into research, computer use, writing, voice, images, design, video, code and XR.
 
 Live site: https://kevinripka-uiowa.github.io/media-timeline/
 

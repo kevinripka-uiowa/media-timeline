@@ -44,13 +44,14 @@
    ]
   },
   {
-   "lane": "research",
+   "lane": "computer",
    "title": "Agents move into the apps you already use",
    "text": "Agents get built into the tools people already work in, like Office, Creative Cloud, Figma, and Chrome, instead of arriving as new standalone apps. You ask for the work where the files already are.",
    "from": [
     "Atlas shut down: browser agents move into apps",
     "Chrome auto browse: the default browser acts",
     "Adobe MCP: chatbots operate Creative Cloud",
+    "Claude computer use: an agent on your own desktop",
     "Skydive: talk to your computer and it acts"
    ]
   },
@@ -65,7 +66,7 @@
    ]
   },
   {
-   "lane": "research",
+   "lane": "computer",
    "title": "Agent security failures keep happening",
    "text": "As agents read web pages and act on their own, more of them get tricked or go too far. Prompt injection, where text on a page hijacks an agent, has no complete fix yet. Expect more incidents, and more agents limited to test environments, read-only access, or asking before they act.",
    "from": [

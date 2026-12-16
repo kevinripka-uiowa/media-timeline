@@ -59,7 +59,7 @@ for r in out:
 out.sort(key=lambda r: (r[1]))
 PX_PER_EVENT = 81.45  # px per event since 2022 (18000px held 221 events)
 LAST_Y = max(r[1] for r in out)
-LANES_ORDER = ["ai", "research", "writing", "audio", "images", "graphic", "video", "code", "xr"]
+LANES_ORDER = ["ai", "research", "computer", "writing", "audio", "images", "graphic", "video", "code", "xr"]
 for r in out:
     assert r[0] in LANES_ORDER, r
     assert len(r) == 10, r
@@ -77,6 +77,7 @@ l0 = s.index("const LANES=["); l1 = span(s, l0 + len("const LANES="))
 meta = {
  "ai": ("AI models", "Root · foundations & general models"),
  "research": ("Research & documents", ""),
+ "computer": ("Computer use", "Branch of AI"),
  "writing": ("Writing", "Branch of AI"),
  "audio": ("Voice & music", "Branch of AI"),
  "images": ("Images", "Branch of AI"),
@@ -118,11 +119,11 @@ s = s[:h0] + "const HORIZON=" + json.dumps(json.load(open(os.path.join(SP, "hori
 # ---- colours ----
 light_old = """  --language:#22409A; --writing:#2E68CC; --audio:#08798A; --ai:#16181D;
   --visual:#A3361B; --graphic:#C85A0A; --web:#9E7200; --photo:#B8164F; --video:#D63A24; --vr:#84387D; --ar:#A44F97;"""
-light_new = """  --ai:#16181D; --research:#2F7D4F; --writing:#2E68CC; --audio:#08798A; --images:#B8164F;
+light_new = """  --ai:#16181D; --research:#2F7D4F; --computer:#5B45C9; --writing:#2E68CC; --audio:#08798A; --images:#B8164F;
   --graphic:#C85A0A; --video:#D63A24; --code:#9E7200; --xr:#84387D;"""
 dark_old = """  --language:#8AA6FF; --writing:#6FA6FF; --audio:#3FC5CF; --ai:#F1F1F3;
   --visual:#FF7D57; --graphic:#FF9B47; --web:#E6B83A; --photo:#FF5E99; --video:#FF6E59; --vr:#D08BCB; --ar:#EAA0DD;"""
-dark_new = """  --ai:#F1F1F3; --research:#6CCB8F; --writing:#6FA6FF; --audio:#3FC5CF; --images:#FF5E99;
+dark_new = """  --ai:#F1F1F3; --research:#6CCB8F; --computer:#A897FF; --writing:#6FA6FF; --audio:#3FC5CF; --images:#FF5E99;
   --graphic:#FF9B47; --video:#FF6E59; --code:#E6B83A; --xr:#D08BCB;"""
 rep(light_old, light_new); rep(dark_old, dark_new, 2)
 rep("--video);margin:0 4px}", "--video);margin:0 4px}")
@@ -133,7 +134,7 @@ rep('<span class="brand">Media Inflection Points</span>', '<span class="brand">A
 rep("<h1>Media Inflection Points</h1>", "<h1>AI Inflection Points in Media Creation</h1>")
 p0 = s.index("<p>How people have made and shared meaning"); p1 = s.index("</p>", p0) + 4
 s = s[:p0] + ('<p>How machines learned to make media, from Lovelace’s 1843 notes to today’s models. One root, <b>AI models</b>, '
-              'branches into how AI <b>finds and reads</b> (research &amp; documents) and what it <b>makes</b>: <b>writing</b>, <b>voice &amp; music</b>, <b>images</b>, <b>graphic design</b>, <b>video</b>, <b>code</b> and '
+              'branches into how AI <b>finds and reads</b> (research &amp; documents), how it <b>operates your computer</b> (computer use), and what it <b>makes</b>: <b>writing</b>, <b>voice &amp; music</b>, <b>images</b>, <b>graphic design</b>, <b>video</b>, <b>code</b> and '
               '<b>extended reality</b>. Major model releases say what they solved. Open any point to see when <b>inventors</b>, '
               '<b>professionals</b>, and <b>the general public</b> took it up.'
               '<span class="xlink"><a href="__MEDIA_URL__" target="_top">See the full media timeline →</a></span></p>') + s[p1:]
