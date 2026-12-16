@@ -226,5 +226,41 @@
   "c",
   "https://9to5mac.com/2026/12/08/canva-introduces-cora-its-next-generation-ai-design-agent/|https://diginomica.com/canva-launches-cora-conversational-ai-orchestrates-end-end-visual-design-projects|https://thenextweb.com/news/canva-cora-ai-agent-jumped-the-gun",
   "tool"
+ ],
+ [
+  "video",
+  2025.38,
+  "20 May 2025",
+  "Google Flow: a filmmaking workspace around Veo",
+  "Google launched Flow, built on Veo, Imagen and Gemini, as the successor to its VideoFX experiment. Filmmakers describe shots in plain language, set camera motion and angles, reuse characters and props across clips, and extend shots in a scene builder. Flow TV showed clips with the prompts behind them. It started with paid Google AI Pro and Ultra plans in the US, and Pro included 100 generations a month.",
+  "",
+  "Paid Google AI Pro and Ultra plans, US first, May 2025",
+  "",
+  "https://blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/",
+  "tool"
+ ],
+ [
+  "ai",
+  2026.94,
+  "11 Dec 2026",
+  "GPT-6.3 Astra: hears and watches video directly",
+  "OpenAI's new flagship takes sound and video in directly instead of transcribing speech or sampling still frames, and can re-listen to a short exchange or re-watch a few seconds at a higher frame rate. A Persistent mode in Codex and the API lets it work on one task for hours, up to a day. OpenAI says it is better at making and editing video and animation and at building websites. It follows the poorly received GPT-6.2, and OpenAI also described a shift toward one general model instead of specialized ones. Benchmark figures are OpenAI's own.",
+  "",
+  "Plus, Pro, Business, Edu and Enterprise in ChatGPT and Codex, plus the API, 11 Dec 2026",
+  "",
+  "https://openai.com/index/introducing-gpt-6-3-astra/|https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode|https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
+  "tool"
+ ],
+ [
+  "ai",
+  2026.95,
+  "14 Dec 2026",
+  "Skydive: talk to your computer and it acts",
+  "OpenAI's Skydive, in the ChatGPT Mac app, watches a live video feed of the whole desktop and takes spoken or typed requests, then clicks, types and moves between apps while you watch. Earlier computer use worked screenshot by screenshot; OpenAI says Skydive is over 10 times faster with similar accuracy, and it can start before you finish talking. You can take over by moving the mouse, and it pauses before sending messages or permanently deleting files. Speed figures are OpenAI's own.",
+  "",
+  "Mac only, ChatGPT Pro (from the Pro 100 plan) outside the EEA, UK and Switzerland, plus Business Premium, 14 Dec 2026; about 5 hours a week on Pro 100",
+  "k",
+  "https://openai.com/index/meet-skydive/|https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html|https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/",
+  "tool"
  ]
 ]
