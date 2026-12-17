@@ -310,5 +310,41 @@
   "",
   "https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/|https://9to5google.com/2026/11/19/gemini-mac-computer-use/",
   "tool"
+ ],
+ [
+  "images",
+  2026.52,
+  "7 Jul 2026",
+  "Muse Image: an image model that refines itself",
+  "The first media model from Meta Superintelligence Labs works like an agent: it can search and write code while making a picture, then check and redo its own result. It handles multi-turn edits and combines several reference images. Meta previewed Muse Video alongside it.",
+  "",
+  "Meta AI app and meta.ai, Instagram Stories in the US, WhatsApp in some countries, 7 Jul 2026",
+  "",
+  "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/|https://www.axios.com/2026/07/07/ai-meta-image-generator",
+  "tool"
+ ],
+ [
+  "video",
+  2026.96,
+  "16 Dec 2026",
+  "Muse Video 2: 30-second scenes you can extend",
+  "Meta's video model makes clips of up to 30 seconds with sound matched to the action, turns one request into several scenes, and extends a clip while keeping its motion, lighting and audio. Edits are asked for at a chosen keyframe in plain words. Meta says characters, voices and music can still drift between clips.",
+  "Meta Model API, Muse Code and Ads Creative Studio, 16 Dec 2026",
+  "Muse, Meta AI, Instagram and Edits, 16 Dec 2026",
+  "",
+  "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/|https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models/|https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40",
+  "tool"
+ ],
+ [
+  "images",
+  2026.961,
+  "16 Dec 2026",
+  "Muse Image 2: more realistic, more readable text",
+  "Released with Muse Video 2 to feed it: Meta's second image model makes more realistic portraits, products and posters, renders text more legibly and edits images more reliably. It also reached chats in WhatsApp, Messenger and Instagram Direct. Muse images and videos carry Meta's invisible Content Seal watermark.",
+  "Meta Model API, Muse Code and Advantage+ creative, 16 Dec 2026",
+  "Muse, Meta AI, WhatsApp, Messenger and Instagram Direct, 16 Dec 2026",
+  "",
+  "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/|https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models/",
+  "tool"
  ]
 ]
